@@ -11,13 +11,17 @@ df= pd.read_csv(data)
 print(df.head())
 df=df.drop('User_ID',axis=1)
 categorical_cols= ['Gender', 'Occupation', 'Device_Type']
+df["High_Stress"] = df["Stress_Level"].apply(lambda x: 1 if x >= 7 else 0)
+
+X = df.drop(["Stress_Level", "High_Stress"], axis=1)
+y = df["High_Stress"]
 
 for col in categorical_cols:
     le= LabelEncoder()
     df[col]= le.fit_transform(df[col])
 print(df)
-X= df.drop('Stress_Level',axis=1)
-y= df['Stress_Level']
+X= df.drop('High_Stress',axis=1)
+y= df['High_Stress']
 
 X_train, X_test, y_train, y_test= train_test_split(X,y,  test_size=0.2, random_state= 42)
 
